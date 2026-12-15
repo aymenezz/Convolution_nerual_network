@@ -23,6 +23,7 @@ the kernel oprate over this region of the input
 3. shifte the slid to the next (3x3) region and repead the same processing till cover the entire input  and the output often called **featur map**
 
 for more intuition:
+![figure_1.0](https://github.com/aymenezz/Convolution_nerual_network/blob/main/figure_1.0.webp)
 
 
 
