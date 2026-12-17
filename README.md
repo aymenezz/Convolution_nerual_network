@@ -26,4 +26,26 @@ for more intuition:
 ![figure_1.0](https://github.com/aymenezz/Convolution_nerual_network/blob/main/figure_1.0.webp)
 
 
+## Pooling 
+A pooling replace the otuput of the net at a certain loction with summary statistic in the nighborgood (the location in the same local location)
+
+### why do we need pooling function?
+pooling helps us to make the represention become approximatly invariant to small translations of the input , it means if we translate the input with small amount of the changing , 
+
+the values of the most of the pooling output do not change 
+and it is useful if we don not care about the location or where the feature is  but we care about if the featuer is present or not but sometimes we need to know the location of the featuer ((x,y) pixel) so if we apply the pooling destorys the exact location we need , and this incur underfits problem 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
