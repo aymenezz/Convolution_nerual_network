@@ -32,7 +32,7 @@ For a visual example:
 
 - A pooling replaces the output of the net at a certain location with summary statistic of the neighborhood (location in the same area).
 - Pooling helps to make the representation to become approximately invariant to small translations of the input, it means if we translate the input with small amount of changing,   the values of most of the pooling output do not change.
-​  It's good if we don't care if some feature is located (the location of the feature) but it present.
+  It's good if we don't care if some feature is located (the location of the feature) but it present.
 
 ### Why Is Pooling Useful?
 
@@ -43,13 +43,19 @@ Pooling is not always appropriate when precise spatial information is important,
 
 ## Why is pooling an "infinitely strong prior" assumption?
 - If cat's ear is at the top_left of the patch => output 1
-- ​If cat's ear is at the top-right of the patch => output is 1
-​Pooling throws away the exact coordinates, the network literally can not tell the difference between those two positions, because there is no switch, no weight and no amount of training data that can make a max-pool layer care about a 1-pixel shift inside its window.
-​## What does "statistical efficiency" mean?!
+- If cat's ear is at the top-right of the patch => output is 1
+Pooling throws away the exact coordinates, the network literally can not tell the difference between those two positions, because there is no switch, no weight and no amount of training data that can make a max-pool layer care about a 1-pixel shift inside its window.
+## What does "statistical efficiency" mean?!
 > Means, how many examples do you need to learn well?!
-​- Without pooling: the network has to see a cat's ear at position (0,0) then another example at (0,1) then (1,0) and learn from scratch that they are the same thing, that waste a lot of training data.
-- ​With pooling: you already forced the rule "small shifts don't matter" 150, it gets accurate with far fewer examples.
-​>  It's good if this classification task because we don't care about the location.
+- Without pooling: the network has to see a cat's ear at position (0,0) then another example at (0,1) then (1,0) and learn from scratch that they are the same thing, that waste a lot of training data.
+- With pooling: you already forced the rule "small shifts don't matter" 150, it gets accurate with far fewer examples.
+>  It's good if this classification task because we don't care about the location.
 But in predicting the exact location (x, y) pixel of the cat's eye, pooling destroys the exact location we need, so net gets stuck and underfits
 
+## Research References
 
+The following papers provide theoretical and practical context for pooling strategies in convolutional and vision models:
+
+- Y.-L. Boureau, J. Ponce, and Y. LeCun, "A Theoretical Analysis of Feature Pooling in Visual Recognition," *Proceedings of the 27th International Conference on Machine Learning (ICML)*, 2010. [ICML paper](https://icml.cc/Conferences/2010/papers/638.pdf)
+- Y.-L. Boureau, N. Le Roux, F. Bach, J. Ponce, and Y. LeCun, "Ask the Locals: Multi-way Local Pooling for Image Recognition," *Proceedings of the 2011 IEEE International Conference on Computer Vision (ICCV)*, 2011. [HAL repository](https://inria.hal.science/hal-00646816)
+- Y. Jia, C. Huang, and T. Darrell, "Beyond Spatial Pyramids: Receptive Field Learning for Pooled Image Features," *Proceedings of the 2012 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2012. [IEEE paper](https://doi.org/10.1109/CVPR.2012.6248076)
